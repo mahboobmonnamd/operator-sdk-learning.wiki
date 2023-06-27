@@ -1,2 +1,0 @@
-Setup Tools
-Setup operator
