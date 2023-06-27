@@ -14,7 +14,7 @@ Create a new project directory and initialise the project
 ```sh
 mkdir simple-web-app-operator
 mkdir simple-web-app-operator && cd $_
-operator-sdk init --plugins go/v3 --domain 4m.fyi --owner "Mahboob" --repo github.com/mahboobmonnamd/operator-sdk-learning
+operator-sdk init --plugins go/v4-alpha --domain 4m.fyi --owner "Mahboob" --repo github.com/mahboobmonnamd/operator-sdk-learning
 ```
 
 This should download some packages from internet and create some files with above config. Let us break the init command below
@@ -23,7 +23,7 @@ This should download some packages from internet and create some files with abov
 | ------ | ------ |
 | operator-sdk | Will use the sdk which we installed earlier |
 | init | Initialise the new operator sdk project. |
-| --plugins | To add plugins we need for the project. Here we have added 'go/v3' plugin. This is optional |
+| --plugins | To add plugins we need for the project. Here we have added 'go/v4-alpha' plugin to support apple silicon. This is optional |
 | --domain | Provide any domain of your choice. It is mandatory |
 | --owner | Specify Owner name.  It is mandatory|
 | --repo  | Specify repo url.  It is mandatory|
