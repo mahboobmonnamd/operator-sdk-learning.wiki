@@ -12,4 +12,4 @@ The Operator SDK is a framework that uses the controller-runtime library to make
 
 > Operator sdk helps to extend the k8s functionality by writing custom code.
 
-![Operator sdk capabilities](docs/images/operator-sdk-capabilities.png)
+![Operator sdk capabilities](https://github.com/mahboobmonnamd/operator-sdk-learning/blob/8dd611e6278947bddbba2f2ecf31e7d247f37687/docs/images/operator-sdk-capabilities.png)
