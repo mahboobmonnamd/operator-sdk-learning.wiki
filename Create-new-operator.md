@@ -69,8 +69,38 @@ type NameSpacedName struct {
 
 After modifying the *_types.go file always run the following command to update the generated code for that resource type:
 ```sh
-make generate
+$ make generate
 ```
 This will update the *.deepcopy.go with the spec.
+
+### Generating CRD manifests
+Once the API is defined with fields and CRD validation markers, the CRD manifests can be generated and updated with the following command:
+```sh
+$ make manifests
+```
+This will generate the CRD manifests at `config/crd/bases/<group>.<domain>.yaml`
+
+### Implement the controller
+Will update the reconcile logic under `internals/controller/mywebapp_controller.go`. This will be executed when the particular kind is called.
+
+## Execute the operator in Kube cluster
+* Apply crd file generated when executing `make manifests`
+```sh
+$ kubectl apply -f operator-src/config/crd/bases/web-app.4m.fyi_mywebapps.yaml
+customresourcedefinition.apiextensions.k8s.io/mywebapps.web-app.4m.fyi created
+```
+This will create a crd in kube cluster and message will be displayed as created.
+
+To know the list of crd, do the following command:
+```sh
+$ kubectl get crd
+```
+* To run the kube operator locally do the following.
+```sh
+make run
+```
+Now we can apply our manifest file with the mentioned kind which will create by running the reconcile the logic. For sample refer `operator-src/config/samples/web-app_v1_mywebapp.yaml`
+
+
 
 
